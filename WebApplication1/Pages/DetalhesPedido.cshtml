@@ -1,0 +1,140 @@
+﻿@page "/detalhespedido/{id:int}"
+@model WebApplication1.Pages.DetalhesPedidoModel
+@{
+    ViewData["Title"] = $"Pedido #{Model.Pedido?.Id}";
+}
+
+<div class="min-h-screen bg-gray-50 p-5">
+    <!-- Cabeçalho com botão voltar -->
+    <div class="mb-6">
+        <a href="/listarpedidos" class="inline-flex items-center text-blue-600 hover:text-blue-800 mb-4">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            Voltar para Lista de Pedidos
+        </a>
+        <h1 class="text-2xl font-bold text-gray-900">Pedido #@Model.Pedido?.Id</h1>
+    </div>
+
+    <!-- Informações do Pedido e Cliente -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- Card Informações do Cliente -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                <svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                </svg>
+                Informações do Cliente
+            </h3>
+            <div class="space-y-3">
+                <div>
+                    <span class="text-sm font-medium text-gray-500">Nome:</span>
+                    <p class="text-gray-900">@Model.Pedido?.Cliente?.Nome</p>
+                </div>
+               
+            </div>
+        </div>
+
+        <!-- Card Informações do Pedido -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                <svg class="w-5 h-5 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                </svg>
+                Informações do Pedido
+            </h3>
+            <div class="space-y-3">
+                <div>
+                    <span class="text-sm font-medium text-gray-500">Data do Pedido:</span>
+                    <p class="text-gray-900">@Model.Pedido?.DataCriacao?.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+                <div>
+                    <span class="text-sm font-medium text-gray-500">Status:</span>
+                    <div class="mt-1">
+                        @if (Model.Pedido?.Status == "Preparando")
+                        {
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                                Preparando
+                            </span>
+                        }
+                        else if (Model.Pedido?.Status == "Em Trânsito")
+                        {
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800">
+                                Em Trânsito
+                            </span>
+                        }
+                        else if (Model.Pedido?.Status == "Entregue")
+                        {
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                                Entregue
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 text-gray-800">
+                                @Model.Pedido?.Status
+                            </span>
+                        }
+                    </div>
+                </div>
+                <div>
+                    <span class="text-sm font-medium text-gray-500">Valor Total:</span>
+                    <p class="text-xl font-semibold text-gray-900">R$ @Model.Pedido?.ValorTotal.ToString("N2")</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Itens do Pedido -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900 flex items-center">
+                <svg class="w-5 h-5 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                </svg>
+                Itens do Pedido #@Model.Pedido?.Id
+            </h3>
+        </div>
+
+        <div class="p-6">
+            @if (Model.ItensPedido.Any())
+            {
+                <div class="space-y-4">
+                    @foreach (var item in Model.ItensPedido)
+                    {
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg border">
+                            <div class="flex-1">
+                                <h4 class="text-base font-medium text-gray-900">@item.Produto?.Nome</h4>
+                                <p class="text-sm text-gray-600">(@item.Quantidade x R$ @item.PrecoUnitario.ToString("N2"))</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-lg font-semibold text-gray-900">R$ @item.PrecoUnitario.ToString("N2")</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Total -->
+                <div class="mt-6 pt-4 border-t border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-medium text-gray-900">Total:</span>
+                        <span class="text-xl font-bold text-gray-900">R$ @Model.Pedido?.ValorTotal.ToString("N2")</span>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-8">
+                    <svg class="w-12 h-12 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                    </svg>
+                    <p class="text-gray-500">Nenhum item encontrado para este pedido.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

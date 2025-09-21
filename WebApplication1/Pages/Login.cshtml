@@ -1,0 +1,109 @@
+﻿@page "/"
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="flex min-h-screen items-center justify-center bg-gray-50">
+    <div class="w-full max-w-md space-y-8">
+        <!-- Ícone -->
+        <div class="flex flex-col items-center">
+            <div class="flex h-16 w-16 items-center justify-center rounded-full bg-purple-100">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     fill="none" viewBox="0 0 24 24"
+                     stroke-width="1.5"
+                     stroke="currentColor"
+                     class="h-8 w-8 text-purple-600">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-1.5
+                             0h12a2.25 2.25 0 012.25 2.25v6.75a2.25
+                             2.25 0 01-2.25 2.25h-12a2.25
+                             2.25 0 01-2.25-2.25v-6.75a2.25
+                             2.25 0 012.25-2.25z" />
+                </svg>
+            </div>
+            <h2 class="mt-6 text-center text-2xl font-bold text-gray-900">
+                Bem-vindo de volta
+            </h2>
+            <p class="mt-2 text-center text-sm text-gray-600">
+                Entre com suas credenciais para acessar sua conta
+            </p>
+        </div>
+
+        <!-- Card de login -->
+        <div class="rounded-xl bg-white p-8 shadow-md">
+            <h3 class="mb-3 text-center text-2xl font-bold text-gray-900 tracking-wide">
+                Entrar na conta
+            </h3>
+            <div class="mb-6 text-center">
+                <p class="text-sm text-gray-600 bg-gray-100 px-4 py-2 rounded-lg shadow-sm inline-block">
+                    <span class="font-medium text-gray-800">Dica:</span> use
+                    <span class="font-semibold text-purple-600">username: ADM</span> e
+                    <span class="font-semibold text-purple-600">senha: adm123</span>
+                </p>
+            </div>
+
+            <form method="post" class="space-y-6">
+                <!-- Email -->
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+                        <input type="text" id="username" name="Username"
+                               class="block w-full rounded-md border-gray-300 pl-10 pr-3 focus:border-purple-500 focus:ring-purple-500 sm:text-sm"
+                               placeholder="Digite seu username" required />
+                    </div>
+                </div>
+
+                <!-- Senha -->
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Senha</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                        <input type="password" id="password" name="Password"
+                               class="block w-full rounded-md border-gray-300 pl-10 pr-3 focus:border-purple-500 focus:ring-purple-500 sm:text-sm"
+                               placeholder="Digite sua senha" required />
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 cursor-pointer text-gray-500">
+                            <i class="fa-solid fa-eye"></i>
+                        </span>
+                    </div>
+                    <div class="mt-2 flex items-center justify-between">
+                        <label class="flex items-center text-sm text-gray-600">
+                            <input type="checkbox" name="RememberMe" class="mr-2 rounded border-gray-300 text-purple-600 focus:ring-purple-500">
+                            Lembrar de mim
+                        </label>
+                        <a href="#" class="text-sm font-medium text-purple-600 hover:text-purple-500">
+                            Esqueceu a senha?
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Botão -->
+                <div>
+                    @if (Model.ErrorMessage != null)
+                    {
+                        <div class="mb-4 text-sm text-red-600 bg-red-100 px-4 py-2 rounded-md">
+                            @Model.ErrorMessage
+                        </div>
+                    }
+
+                    <button type="submit"
+                            class="w-full rounded-md bg-purple-600 px-4 py-2 text-white font-semibold shadow hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        Entrar
+                    </button>
+                </div>
+            </form>
+
+            <!-- Criar conta -->
+            <p class="mt-6 text-center text-sm text-gray-600">
+                Não tem uma conta?
+                <a href="#" class="font-medium text-purple-600 hover:text-purple-500">Criar conta</a>
+            </p>
+        </div>
+    </div>
+</div>
